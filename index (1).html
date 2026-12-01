@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.json">
+<title>Clinic Twin</title>
+<style>
+:root{--bg:#eef3f2;--card:#fff;--ink:#12302f;--mut:#5d7574;--line:#d5e0de;--g:#2e9e6b;--gb:#dff3e8;--a:#d9902b;--ab:#fbecd2;--r:#d14b3f;--rb:#f9dcd8;--hall:#f7faf9}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1616;--card:#12282a;--ink:#e4f0ee;--mut:#8fb0ad;--line:#244544;--g:#4cc58b;--gb:#16382b;--a:#eab05a;--ab:#41300f;--r:#ef7a6e;--rb:#44201c;--hall:#0e2123}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{background:linear-gradient(135deg,#0f3d3e,#1f8a72);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0004}
+header h1{font-size:18px;margin:0}header small{opacity:.85;display:block;font-size:12px}
+#clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+main{flex:1;overflow-y:auto;padding:12px 12px 92px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px #0002}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0;font:inherit;font-size:10px}
+nav button b{display:block;font-size:21px}nav button.on{color:var(--g);font-weight:700}
+.view{display:none;animation:in .3s}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px #0000000d}
+#kpi,#rk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center}
+.kp b{display:block;font-size:22px}.kp span{font-size:11px;color:var(--mut)}
+.kp.red{background:var(--rb);border-color:var(--r)}.kp.green{background:var(--gb)}
+#toast{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:12px;right:12px;background:var(--r);color:#fff;font-weight:700;padding:12px;border-radius:12px;z-index:20;transform:translateY(-140%);transition:.4s;box-shadow:0 6px 18px #0005}
+#toast.show{transform:none}
+svg{display:block;width:100%;height:auto}
+.bld{fill:var(--card);stroke:var(--line);stroke-width:2}.hall{fill:var(--hall);stroke:var(--line)}.rec{fill:var(--line)}
+.nm{font:700 11px sans-serif;text-anchor:middle;fill:var(--ink)}.mn{font:700 10px sans-serif;text-anchor:middle;fill:var(--mut)}.ax{font:9px sans-serif;text-anchor:end;fill:var(--mut)}
+.rf{stroke-width:2.5}.green .rf{fill:var(--gb);stroke:var(--g)}.amber .rf{fill:var(--ab);stroke:var(--a)}.red .rf{fill:var(--rb);stroke:var(--r);animation:pu 1.1s infinite}
+@keyframes pu{50%{opacity:.5}}
+.dc{fill:var(--mut)}.tk{fill:var(--line)}.dl{stroke:var(--line);stroke-width:2;stroke-dasharray:3 4}.gl{stroke:var(--line);stroke-width:1}
+.green .lv,.lv.green,.green .led,.green .hd,.green .bd{fill:var(--g)}.amber .lv,.lv.amber,.amber .led,.amber .hd,.amber .bd{fill:var(--a)}.red .lv,.lv.red,.red .led,.red .hd,.red .bd{fill:var(--r)}
+.rt{fill:none;stroke:var(--line);stroke-width:12}.rv{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.rv.green{stroke:var(--g)}.rv.amber{stroke:var(--a)}.rv.red{stroke:var(--r)}.rn{font:700 26px sans-serif;text-anchor:middle;fill:var(--ink)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button.b{border:1px solid var(--g);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}
+button.b.p{background:var(--g);color:#fff;border-color:var(--g)}
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{display:flex;justify-content:space-between;align-items:center;font-size:14px;background:var(--bg);border-radius:10px;padding:4px 6px}
+.st button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.pills{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.pill{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;font-weight:700}
+.pill.on{background:var(--g);color:#fff;border-color:var(--g)}
+.alert{border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
+.alert.green{background:var(--gb);color:var(--g)}.alert.amber{background:var(--ab);color:var(--a)}.alert.red{background:var(--rb);color:var(--r)}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;text-align:left;border-bottom:1px solid var(--line)}
+td input,.f input{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}td input{width:64px}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:var(--mut)}
+h2{font-size:18px;margin:2px 0 10px}.sub{color:var(--mut);font-size:13px}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0f3d3e,#1f8a72);color:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#splash.off{opacity:0;pointer-events:none}#splash .lg{font-size:72px;animation:bt 1s infinite}@keyframes bt{50%{transform:scale(1.15)}}
+.tm{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}.tm.green{color:var(--g)}.tm.amber{color:var(--a)}.tm.red{color:var(--r)}
+.chip.u{background:var(--rb);border-color:var(--r);color:var(--r);font-weight:700}button.b:disabled{opacity:.45}
+</style>
+</head>
+<body>
+<div id="splash"><div class="lg">✚</div><h1>Clinic Twin</h1><p>Live digital twin of your clinic</p></div>
+<div id="toast"></div>
+<header><div><h1>Clinic Twin</h1><small id="conn">● Demo simulation</small></div><div id="clock"></div></header>
+<main>
+<section class="view on" id="v0">
+ <div id="kpi"></div>
+ <video id="cam" playsinline muted style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin-bottom:12px"></video>
+ <div class="card" style="padding:6px"><svg id="map" viewBox="0 0 360 400"></svg></div>
+ <p class="sub" id="note"></p>
+ <div class="ctl"><button class="b p" id="pause">Pause</button><button class="b" id="rush">Rush: +5 Medical</button><button class="b" id="reset">Reset day</button><button class="b" id="mode">Use live camera</button></div>
+ <div class="card"><div class="sub" style="margin-bottom:6px">Manual camera count (tap to adjust)</div><div id="steps"></div></div>
+</section>
+<section class="view" id="v1">
+ <h2>Doctor screen</h2><div class="pills" id="pills"></div>
+ <div class="card" style="text-align:center"><svg id="ring" viewBox="0 0 120 120" style="width:170px;margin:auto"></svg>
+  <div class="sub">Patients waiting</div><div style="font-size:48px;font-weight:700;line-height:1" id="dn">0</div>
+  <div class="alert green" id="da"></div><div id="chips" style="text-align:left"></div></div>
+ <div class="card" style="text-align:center"><div class="sub">Consultation timer</div><div class="tm" id="tm">00:00</div><div class="sub" id="tmsub"></div><div class="sub" id="eta" style="margin:6px 0"></div><div class="ctl" id="cbtn" style="justify-content:center;margin:8px 0 0"></div><div class="sub" id="cst"></div></div>
+ <div class="card"><div class="sub">Queue, last updates</div><svg id="spark" viewBox="0 0 240 60" style="height:70px"></svg></div>
+</section>
+<section class="view" id="v2">
+ <h2>Analytics</h2>
+ <div class="card"><div class="sub">Queue length over time</div><svg id="trend" viewBox="0 0 340 150"></svg><div class="leg" id="leg"></div></div>
+ <div class="card"><div class="sub">Wait per specialty (minutes). Lines mark 15 and 30.</div><svg id="bars" viewBox="0 0 340 150"></svg></div>
+</section>
+<section class="view" id="v3">
+ <h2>Optimization model</h2>
+ <p class="sub">Your workbook’s LP: extra patients per specialty are limited by unmet demand and spare doctor time.</p>
+ <div class="card f"><label>Minutes / doctor<input id="mins" type="number" value="300"></label><label>Min / consult<input id="cons" type="number" value="10"></label><label>Rs. / consult<input id="rev" type="number" value="1500"></label></div>
+ <div class="card" style="overflow-x:auto"><table><thead><tr><th>Specialty</th><th>Unmet</th><th>Workload</th><th>Extra</th></tr></thead><tbody id="lp"></tbody></table></div>
+ <div class="card" style="display:flex;align-items:center;gap:14px"><svg id="util" viewBox="0 0 100 100" style="width:110px;flex:none"></svg><div><div class="sub">Result (utilization after extras)</div><div style="font-size:20px;line-height:1.5" id="lpres"></div></div></div>
+ <div class="ctl"><button class="b p" id="usewalk">Use camera walk-aways as unmet demand</button><button class="b" id="csv">Download log (CSV)</button></div>
+</section>
+<section class="view" id="v5">
+ <h2>Weekly report</h2><p class="sub">Mon–Sat is sample data. Today is live from this session.</p>
+ <div id="rk" style="margin-top:8px"></div>
+ <div class="card"><div class="sub">Patients seen per day (red = walked away)</div><svg id="rbar" viewBox="0 0 340 150"></svg></div>
+ <div class="card"><div class="sub">Peak hours: average patients waiting</div><svg id="rheat" viewBox="0 0 340 190"></svg></div>
+ <div class="card" id="rrec"></div>
+ <div class="ctl"><button class="b p" id="rshare">Share summary</button></div>
+</section>
+<section class="view" id="v4">
+ <h2>How it works</h2>
+ <div class="card"><p><b>1. Camera</b> counts people in 5 zones, one per doctor queue. Demo mode simulates a 5–9 PM day.</p><p><b>2. Model</b>: wait = people × consult time ÷ doctors. Under 15 min is green, up to 30 amber, above that red.</p><p><b>3. Twin</b>: the floor plan colours each room like a pump level turning red, and the phone vibrates on overload.</p><p><b>4. Doctor screen</b> shows one queue in detail.</p><p><b>5. Daily LP</b> uses walk-aways as measured unmet demand to plan extra capacity and revenue.</p></div>
+</section>
+</main>
+<nav>
+ <button class="on" data-v="0"><b>🏥</b>Twin</button><button data-v="1"><b>🩺</b>Doctor</button><button data-v="2"><b>📊</b>Charts</button><button data-v="5"><b>🗓️</b>Report</button><button data-v="3"><b>📈</b>Optimizer</button><button data-v="4"><b>ℹ️</b>Info</button>
+</nav>
+<script>
+const S=[{n:"ENT",a:"ENT",u:2,w:200},{n:"GP",a:"GP",u:2,w:240},{n:"Gynecology",a:"GYN",u:1,w:180},{n:"Pediatrics",a:"PED",u:1,w:190},{n:"Medical Specialist",a:"MED",u:3,w:250}];
+const COL=["#2e9e6b","#3b82c4","#c45ba0","#d9902b","#7a5fd1"];
+const R=S.map(s=>({n:s.n,a:s.a,q:1,h:[1],wk:0,cap:1,pr:0,cs:null,cu:false,seen:0,durs:[]}));
+let t=0,paused=false,walk=0,CONS=10,note="",sel=0,LPTOT=0,ws=0,wc=0;const hs=[0,0,0,0],hc=[0,0,0,0];
+const mmss=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function fmt(m){const h=Math.floor(m/60)%24;return (h%12||12)+":"+String(m%60).padStart(2,"0")+" "+(h>=12?"PM":"AM")}
+function setH(e,h){if(e._h!==h){e._h=h;e.innerHTML=h}}
+const WK=(()=>{let z=42;const r=()=>(z=z*16807%2147483647)/2147483647;return["Mon","Tue","Wed","Thu","Fri","Sat"].map((d,i)=>({d,seen:46+Math.round(r()*14),walk:Math.round(2+r()*7+(i===3?4:0)),wait:Math.round(9+r()*12+(i===3?8:0)),hm:[0,1,2,3].map(h=>Math.round(3+r()*4+(h>=2?3:0)+(i===3&&h===2?5:0)))}))})();const lastRed={};
+const $=i=>document.getElementById(i);
+const st=w=>w<15?"green":w<=30?"amber":"red";
+const lab={green:"Normal",amber:"Busy",red:"Overloaded"};
+const wt=r=>r.q*CONS/r.cap;
+function clock(){return fmt(17*60+t*5)}
+function toast(m){const e=$("toast");e.textContent="⚠ "+m;e.classList.add("show");clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove("show"),4500)}
+function drawMap(){
+ let m='<rect x="2" y="2" width="356" height="396" rx="18" class="bld"/><rect x="8" y="110" width="344" height="236" rx="10" class="hall"/><rect x="8" y="354" width="344" height="36" rx="10" class="rec"/><text x="180" y="377" class="nm">RECEPTION · ENTRANCE</text>';
+ R.forEach((r,i)=>{
+  const x=8+i*70,y=14,w=wt(r),s=st(w),n=Math.min(r.q,10),cx=x+32;let d="";
+  for(let k=0;k<n;k++){const yy=128+k*20;d+=`<circle cx="${cx}" cy="${yy}" r="4.5" class="hd"/><path d="M${cx-7} ${yy+13}a7 7 0 0 1 14 0z" class="bd"/>`}
+  m+=`<g class="${s}"><rect x="${x}" y="${y}" width="64" height="92" rx="10" class="rf"/>
+  <circle cx="${cx}" cy="${y+30}" r="9" class="dc"/><path d="M${x+16} ${y+60}a16 16 0 0 1 32 0z" class="dc"/>
+  <text x="${cx}" y="${y+76}" class="nm">${r.a}</text><text x="${cx}" y="${y+13}" class="mn">${Math.round(w)} min</text>
+  <rect x="${x+8}" y="${y+82}" width="48" height="5" rx="2.5" class="tk"/><rect x="${x+8}" y="${y+82}" width="${Math.max(2,Math.min(48,w/45*48))}" height="5" rx="2.5" class="lv"/>
+  <circle cx="${x+56}" cy="${y+8}" r="3.5" class="led"/>${r.pr?`<text x="${x+4}" y="${y+14}" style="font-size:11px">🚨${r.pr}</text>`:""}
+  <line x1="${cx}" y1="108" x2="${cx}" y2="${128+Math.max(n-1,0)*20}" class="dl"/>${d}</g>`+(r.q>10?`<text x="${cx}" y="340" class="mn">+${r.q-10}</text>`:"");
+ });
+ $("map").innerHTML=m;
+}
+function ring(w,r,sw){const C=2*Math.PI*r;return `<circle cx="${r+sw}" cy="${r+sw}" r="${r}" class="rt" style="stroke-width:${sw}"/><circle cx="${r+sw}" cy="${r+sw}" r="${r}" class="rv ${st(w)}" style="stroke-width:${sw}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,w/45))}" transform="rotate(-90 ${r+sw} ${r+sw})"/>`}
+function doc(){
+ const r=R[sel],w=wt(r),s=st(w);
+ setH($("pills"),R.map((x,i)=>`<button class="pill ${i===sel?"on":""}" data-i="${i}">${x.a}</button>`).join(""));
+ $("ring").innerHTML=ring(w,48,12)+`<text x="60" y="64" class="rn">${Math.round(w)}</text><text x="60" y="80" class="mn">min wait</text>`;
+ $("dn").textContent=r.q;$("da").className="alert "+s;
+ $("da").textContent=s==="green"?"Queue is normal":s==="amber"?"Queue building. Keep consults short.":"Queue high. Call another doctor.";
+ setH($("chips"),r.q?Array.from({length:Math.min(r.q,8)},(_,k)=>{const u=k<r.pr;return `<span class="chip${u?" u":""}">${u?"🚨 ":""}${k?"":"Next · "}${u?"URGENT ":""}#${10+(t*7+k*13)%90}</span>`}).join(""):'<span class="sub">No one waiting.</span>');
+ const h=r.h.slice(-12),mx=Math.max(5,...h);
+ consult(r);
+ $("spark").innerHTML=`<polyline fill="none" stroke="${COL[sel]}" stroke-width="2.5" stroke-linejoin="round" points="${h.map((v,i)=>i*(240/11)+","+(55-v/mx*50)).join(" ")}"/>`;
+}
+function charts(){
+ const W=340,H=150,mx=Math.max(6,...R.flatMap(r=>r.h));let g="";
+ for(let k=0;k<=3;k++){const y=10+k*(H-30)/3;g+=`<line x1="26" x2="${W}" y1="${y}" y2="${y}" class="gl"/><text x="22" y="${y+3}" class="ax">${Math.round(mx*(1-k/3))}</text>`}
+ R.forEach((r,i)=>{const n=r.h.length;g+=`<polyline fill="none" stroke="${COL[i]}" stroke-width="2.2" stroke-linejoin="round" points="${r.h.map((v,j)=>(26+j*(W-32)/Math.max(n-1,1))+","+(10+(H-30)*(1-v/mx))).join(" ")}"/>`});
+ $("trend").innerHTML=g;
+ $("leg").innerHTML=R.map((r,i)=>`<span><i style="background:${COL[i]}"></i>${r.a}</span>`).join("");
+ $("bars").innerHTML=`<line x1="134" x2="134" y1="0" y2="150" class="dl"/><line x1="224" x2="224" y1="0" y2="150" class="dl"/>`+R.map((r,i)=>{const w=wt(r),y=8+i*28;
+  return `<text x="0" y="${y+13}" class="nm" style="text-anchor:start">${r.a}</text><rect x="44" y="${y}" width="270" height="18" rx="9" class="tk" fill-opacity=".6"/><rect x="44" y="${y}" width="${Math.max(6,Math.min(270,w/45*270))}" height="18" rx="9" class="lv ${st(w)}"/><text x="${Math.max(60,Math.min(300,w/45*270+30))}" y="${y+13}" class="mn" style="fill:#fff">${Math.round(w)}</text>`}).join("");
+}
+function draw(){
+ $("clock").textContent=clock();
+ let tot=0,sw=0,red=0;
+ R.forEach((r,i)=>{const w=wt(r),isR=st(w)==="red";tot+=r.q;sw+=w;if(isR){red++;if(!lastRed[i]){toast(r.n+" is overloaded. Call another doctor.");if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}}lastRed[i]=isR;$("c"+i).textContent=r.q});
+ $("kpi").innerHTML=[["Waiting",tot,""],["Avg wait",Math.round(sw/R.length)+"m",""],["Alerts",red,red?"red":"green"],["Walk-aways",walk,""]].map(k=>`<div class="kp ${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+ $("note").textContent=note;drawMap();doc();charts();report();
+}
+function localTick(){
+ if(paused)return;t=(t+1)%48;
+ R.forEach(r=>{
+  if(Math.random()<(t>24?.55:.4))r.q++;
+  if(r.q>0&&Math.random()<.45){r.q--;r.seen++}
+  if(r.q>=7){r.q--;walk++;r.wk++}r.pr=Math.min(r.pr,r.q);
+  r.h.push(r.q);if(r.h.length>30)r.h.shift();
+ });draw();
+}
+let cam={on:false,model:null,stream:null,busy:false};
+const LOG=["time,source,"+S.map(s=>s.n).join(",")];
+function load(src){return new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>no(new Error("needs internet once to download the detector"));document.head.appendChild(e)})}
+async function camStart(){
+ note="Loading detector…";draw();
+ try{
+  if(!window.cocoSsd){await load("https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js");await load("https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js")}
+  cam.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+  const v=$("cam");v.srcObject=cam.stream;v.style.display="block";await v.play();
+  cam.model=cam.model||await cocoSsd.load({base:"lite_mobilenet_v2"});
+  cam.on=true;note="Camera counts people in 5 vertical zones";
+  $("conn").textContent="● Live camera";$("mode").textContent="Use demo simulation";
+ }catch(e){note="Camera unavailable: "+(e.message||e);camStop()}
+ draw();
+}
+function camStop(){cam.on=false;if(cam.stream)cam.stream.getTracks().forEach(x=>x.stop());cam.stream=null;$("cam").style.display="none";$("conn").textContent="● Demo simulation";$("mode").textContent="Use live camera"}
+async function camTick(){
+ if(cam.busy)return;cam.busy=true;
+ try{const v=$("cam"),p=await cam.model.detect(v),c=[0,0,0,0,0];
+  p.filter(x=>x.class==="person"&&x.score>.5).forEach(x=>{c[Math.min(4,Math.floor((x.bbox[0]+x.bbox[2]/2)/v.videoWidth*5))]++});
+  t=(t+1)%48;R.forEach((r,i)=>{r.q=Math.max(c[i],r.pr);r.h.push(r.q);if(r.h.length>30)r.h.shift()});draw()}catch(e){}
+ cam.busy=false;
+}
+function sync(){if(paused)return;if(cam.on)camTick();else localTick();const tq=R.reduce((a,r)=>a+r.q,0),hh=Math.min(3,Math.floor(t/12));hs[hh]+=tq;hc[hh]++;ws+=R.reduce((a,r)=>a+wt(r),0)/R.length;wc++;LOG.push([new Date().toLocaleTimeString(),cam.on?"camera":"demo",...R.map(r=>r.q)].join(","));if(LOG.length>5000)LOG.splice(1,1000)}
+function lp(){
+ const m=+$("mins").value||300,c=+$("cons").value||10,p=+$("rev").value||0;CONS=c;let tot=0,ut=0;
+ $("lp").innerHTML=S.map((s,i)=>{const sp=Math.max(0,Math.floor((m-s.w)/c)),x=Math.min(s.u,sp);tot+=x;ut+=(s.w+x*c)/m;
+  return `<tr><td>${s.n}</td><td><input type="number" data-k="u" data-i="${i}" value="${s.u}"></td><td><input type="number" data-k="w" data-i="${i}" value="${s.w}"></td><td><b>+${x}</b></td></tr>`}).join("");
+ ut=ut/S.length*100;LPTOT=tot;
+ $("lpres").innerHTML=`<b>+${tot}</b> patients/day<br><b>Rs. ${(tot*p).toLocaleString("en-IN")}</b> extra`;
+ const C=2*Math.PI*38;$("util").innerHTML=`<circle cx="50" cy="50" r="38" class="rt" style="stroke-width:10"/><circle cx="50" cy="50" r="38" class="rv green" style="stroke-width:10" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,ut/100))}" transform="rotate(-90 50 50)"/><text x="50" y="56" class="rn" style="font-size:19px">${Math.round(ut)}%</text>`;
+}
+$("steps").innerHTML=R.map((r,i)=>`<div class="st"><span>${r.a}</span><button data-i="${i}" data-d="-1">−</button><b id="c${i}">1</b><button data-i="${i}" data-d="1">+</button></div>`).join("");
+$("steps").onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=R[b.dataset.i];r.q=Math.max(0,r.q+ +b.dataset.d);draw()};
+$("pills").onclick=e=>{const b=e.target.closest("button");if(b){sel=+b.dataset.i;doc()}};
+$("pause").onclick=e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause"};
+$("rush").onclick=()=>{R[4].q+=5;draw()};
+$("reset").onclick=()=>{t=0;walk=0;R.forEach(r=>{r.q=1;r.h=[1];r.wk=0;r.pr=0;r.cs=null;r.seen=0;r.durs=[]});hs.fill(0);hc.fill(0);ws=wc=0;draw()};
+$("mode").onclick=()=>{cam.on?(camStop(),note="",draw()):camStart()};
+$("usewalk").onclick=()=>{R.forEach((r,i)=>S[i].u=r.wk||0);lp()};
+$("csv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([LOG.join("\n")],{type:"text/csv"}));a.download="clinic_log.csv";a.click()};
+$("lp").onchange=e=>{const i=e.target.dataset.i;if(i!==undefined){S[i][e.target.dataset.k]=+e.target.value;lp()}};
+["mins","cons","rev"].forEach(i=>$(i).onchange=()=>{lp();draw()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");$("v"+b.dataset.v).classList.add("on");document.querySelector("main").scrollTop=0});
+function consult(r){
+ const act=r.cs!=null,el=r.q*CONS+(act?Math.max(0,CONS-(Date.now()-r.cs)/60000):0),m=17*60+t*5+Math.round(el),a=r.durs.length?r.durs.reduce((x,y)=>x+y,0)/r.durs.length:0;
+ setH($("cbtn"),(act?'<button class="b p" data-act="fin">✔ Finish consultation</button>':`<button class="b p" data-act="call"${!cam.on&&!r.q?" disabled":""}>📣 Call next patient</button>`)+'<button class="b" data-act="urg" style="border-color:var(--r)">🚨 Urgent patient</button>');
+ $("eta").textContent=r.q||act?"Queue cleared by about "+fmt(m)+(m>=21*60?" (after closing time)":""):"No queue. Doctor is free.";
+ $("cst").textContent="Seen today: "+r.seen+(a?" · Avg consult "+mmss(Math.round(a)):"");
+ tm();
+}
+function tm(){
+ const r=R[sel],e=$("tm");
+ if(r.cs==null){e.textContent="00:00";e.className="tm";$("tmsub").textContent="No patient in the room";return}
+ const sec=Math.floor((Date.now()-r.cs)/1000),tg=CONS*60;
+ e.textContent=mmss(sec);e.className="tm "+(sec<=tg?"green":sec<=tg*1.5?"amber":"red");
+ $("tmsub").textContent=(r.cu?"🚨 URGENT · ":"")+"Target "+CONS+" min"+(sec>tg?" · running over":"");
+}
+$("cbtn").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled)return;const r=R[sel],a=b.dataset.act;
+ if(a==="call"&&r.cs==null){r.cu=r.pr>0;if(r.pr>0)r.pr--;if(!cam.on&&r.q>0)r.q--;r.cs=Date.now()}
+ else if(a==="fin"&&r.cs!=null){r.durs.push((Date.now()-r.cs)/1000);r.seen++;r.cs=null;r.cu=false}
+ else if(a==="urg"){r.q++;r.pr++;toast(r.n+": urgent patient goes to the front")}
+ draw()};
+setInterval(tm,1000);
+function report(){
+ const p=+$("rev").value||0,td={d:"Today",seen:R.reduce((a,r)=>a+r.seen,0),walk,wait:wc?Math.round(ws/wc):0,hm:hs.map((v,i)=>hc[i]?Math.round(v/hc[i]):0)},D=[...WK,td];
+ const seen=D.reduce((a,x)=>a+x.seen,0),wk=D.reduce((a,x)=>a+x.walk,0),aw=Math.round(D.reduce((a,x)=>a+x.wait,0)/D.length);
+ $("rk").innerHTML=[["Seen",seen],["Revenue","Rs."+Math.round(seen*p/1000)+"k"],["Missed","Rs."+(wk*p/1000).toFixed(1)+"k"],["Avg wait",aw+"m"]].map(k=>`<div class="kp ${k[0]==="Missed"?"red":""}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+ const mx=Math.max(...D.map(x=>x.seen+x.walk)),sl=310/D.length;
+ $("rbar").innerHTML=D.map((x,i)=>{const a1=x.seen/mx*100,a2=x.walk/mx*100,bx=30+i*sl+(sl-26)/2;
+  return `<rect x="${bx}" y="${120-a1}" width="26" height="${a1}" rx="4" class="lv green"/><rect x="${bx}" y="${120-a1-a2}" width="26" height="${a2}" rx="4" class="lv red"/><text x="${bx+13}" y="${116-a1-a2}" class="mn">${x.seen}</text><text x="${bx+13}" y="138" class="mn">${x.d}</text>`}).join("");
+ let hm=["5–6","6–7","7–8","8–9"].map((l,j)=>`<text x="${82+j*64}" y="12" class="mn">${l} PM</text>`).join(""),best={v:-1};
+ D.forEach((x,i)=>{hm+=`<text x="4" y="${34+i*24}" class="nm" style="text-anchor:start">${x.d}</text>`;x.hm.forEach((v,j)=>{if(v>best.v)best={v,d:x.d,j};hm+=`<rect x="${52+j*64}" y="${20+i*24}" width="60" height="20" rx="5" class="${!v?"tk":v<6?"lv green":v<10?"lv amber":"lv red"}"/><text x="${82+j*64}" y="${34+i*24}" class="mn" style="fill:${v?"#fff":"var(--mut)"}">${v||"–"}</text>`})});
+ $("rheat").innerHTML=hm;
+ const wd=D.slice().sort((a,b)=>b.walk-a.walk)[0],rec=`Busiest slot: ${best.d} ${5+best.j}–${6+best.j} PM, about ${best.v} patients waiting on average. A second doctor in that slot could absorb about ${LPTOT} extra patients (Rs. ${(LPTOT*p).toLocaleString("en-IN")}) a day, using your optimization model.`;
+ $("rrec").innerHTML=`<b>Recommendation</b><p>${rec}</p><p class="sub">Most walk-aways: ${wd.d} (${wd.walk}).</p>`;
+ report.txt=`Patients seen ${seen}, walk-aways ${wk} (missed Rs. ${(wk*p).toLocaleString("en-IN")}). Most walk-aways: ${wd.d} (${wd.walk}). `+rec;
+}
+$("rshare").onclick=()=>{const x="Clinic Twin weekly report\n"+report.txt;if(navigator.share)navigator.share({text:x}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(x).then(()=>toast("Summary copied")).catch(()=>toast("Sharing is not available"));else toast("Sharing is not available")};
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+lp();draw();setInterval(sync,2500);setTimeout(()=>$("splash").classList.add("off"),1400);
+</script>
+</body>
+</html>
