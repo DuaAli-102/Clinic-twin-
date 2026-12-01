@@ -3,162 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f3d3e"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f3d3e">
+<link rel="manifest" href="manifest.json">
 <title>Clinic Twin</title>
 <style>
-:root{--bg:#f3f6f5;--card:#fff;--ink:#12302f;--mut:#5d7574;--line:#d5e0de;--brand:#0f3d3e;--g:#2e9e6b;--gb:#dff3e8;--a:#d9902b;--ab:#fbecd2;--r:#d14b3f;--rb:#f9dcd8}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a1a;--card:#13292a;--ink:#e4f0ee;--mut:#8fb0ad;--line:#244544;--brand:#1c5a5a;--g:#4cc58b;--gb:#16382b;--a:#eab05a;--ab:#41300f;--r:#ef7a6e;--rb:#44201c}}
-*{box-sizing:border-box}
+:root{--bg:#eef3f2;--card:#fff;--ink:#12302f;--mut:#5d7574;--line:#d5e0de;--g:#2e9e6b;--gb:#dff3e8;--a:#d9902b;--ab:#fbecd2;--r:#d14b3f;--rb:#f9dcd8;--hall:#f7faf9}
+@media (prefers-color-scheme:dark){:root{--bg:#0a1616;--card:#12282a;--ink:#e4f0ee;--mut:#8fb0ad;--line:#244544;--g:#4cc58b;--gb:#16382b;--a:#eab05a;--ab:#41300f;--r:#ef7a6e;--rb:#44201c;--hall:#0e2123}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 "Trebuchet MS","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-header{background:var(--brand);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-header h1{font-size:18px;margin:0;font-weight:700}
-#clock{font-variant-numeric:tabular-nums;font-size:15px}
-main{flex:1;overflow-y:auto;padding:14px 14px 90px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 2px;font:inherit;font-size:12px}
-nav button b{display:block;font-size:20px}
-nav button.on{color:var(--brand);font-weight:700}
-@media (prefers-color-scheme:dark){nav button.on{color:var(--g)}}
-.view{display:none}.view.on{display:block}
-.room{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.room.green{border-color:var(--g);background:var(--gb)}.room.amber{border-color:var(--a);background:var(--ab)}.room.red{border-color:var(--r);background:var(--rb)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.room h3{margin:0;font-size:17px}
-.tag{font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;color:#fff}
-.green .tag{background:var(--g)}.amber .tag{background:var(--a)}.red .tag{background:var(--r)}
-.bar{height:10px;border-radius:6px;background:var(--line);margin:8px 0;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--g);transition:width .5s}
-.amber .bar i{background:var(--a)}.red .bar i{background:var(--r)}
-.dots{min-height:22px;font-size:17px;letter-spacing:1px}
-.sub{color:var(--mut);font-size:14px}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
-button.b{border:1px solid var(--brand);background:var(--card);color:var(--brand);border-radius:10px;padding:9px 12px;font:inherit;font-size:14px}
-button.b.p{background:var(--brand);color:#fff}
-@media (prefers-color-scheme:dark){button.b{color:var(--ink);border-color:var(--g)}}
-.big{font-size:56px;font-weight:700;line-height:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
-select,input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
-.alert{border-radius:10px;padding:10px 12px;font-weight:700;margin-top:10px}
+header{background:linear-gradient(135deg,#0f3d3e,#1f8a72);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #0004}
+header h1{font-size:18px;margin:0}header small{opacity:.85;display:block;font-size:12px}
+#clock{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+main{flex:1;overflow-y:auto;padding:12px 12px 92px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 14px #0002}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:8px 0;font:inherit;font-size:11px}
+nav button b{display:block;font-size:21px}nav button.on{color:var(--g);font-weight:700}
+.view{display:none;animation:in .3s}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:0 2px 8px #0000000d}
+#kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.kp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center}
+.kp b{display:block;font-size:22px}.kp span{font-size:11px;color:var(--mut)}
+.kp.red{background:var(--rb);border-color:var(--r)}.kp.green{background:var(--gb)}
+#toast{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));left:12px;right:12px;background:var(--r);color:#fff;font-weight:700;padding:12px;border-radius:12px;z-index:20;transform:translateY(-140%);transition:.4s;box-shadow:0 6px 18px #0005}
+#toast.show{transform:none}
+svg{display:block;width:100%;height:auto}
+.bld{fill:var(--card);stroke:var(--line);stroke-width:2}.hall{fill:var(--hall);stroke:var(--line)}.rec{fill:var(--line)}
+.nm{font:700 11px sans-serif;text-anchor:middle;fill:var(--ink)}.mn{font:700 10px sans-serif;text-anchor:middle;fill:var(--mut)}.ax{font:9px sans-serif;text-anchor:end;fill:var(--mut)}
+.rf{stroke-width:2.5}.green .rf{fill:var(--gb);stroke:var(--g)}.amber .rf{fill:var(--ab);stroke:var(--a)}.red .rf{fill:var(--rb);stroke:var(--r);animation:pu 1.1s infinite}
+@keyframes pu{50%{opacity:.5}}
+.dc{fill:var(--mut)}.tk{fill:var(--line)}.dl{stroke:var(--line);stroke-width:2;stroke-dasharray:3 4}.gl{stroke:var(--line);stroke-width:1}
+.green .lv,.lv.green,.green .led,.green .hd,.green .bd{fill:var(--g)}.amber .lv,.lv.amber,.amber .led,.amber .hd,.amber .bd{fill:var(--a)}.red .lv,.lv.red,.red .led,.red .hd,.red .bd{fill:var(--r)}
+.rt{fill:none;stroke:var(--line);stroke-width:12}.rv{fill:none;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .6s}
+.rv.green{stroke:var(--g)}.rv.amber{stroke:var(--a)}.rv.red{stroke:var(--r)}.rn{font:700 26px sans-serif;text-anchor:middle;fill:var(--ink)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button.b{border:1px solid var(--g);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px}
+button.b.p{background:var(--g);color:#fff;border-color:var(--g)}
+#steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{display:flex;justify-content:space-between;align-items:center;font-size:14px;background:var(--bg);border-radius:10px;padding:4px 6px}
+.st button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.pills{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.pill{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 16px;font:inherit;font-weight:700}
+.pill.on{background:var(--g);color:#fff;border-color:var(--g)}
+.alert{border-radius:12px;padding:10px 12px;font-weight:700;margin:10px 0}
 .alert.green{background:var(--gb);color:var(--g)}.alert.amber{background:var(--ab);color:var(--a)}.alert.red{background:var(--rb);color:var(--r)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:5px 3px;text-align:left;border-bottom:1px solid var(--line)}
-td input{padding:5px;width:62px}
-.wrap{overflow-x:auto}
-h2{font-size:18px;margin:4px 0 10px}
-ol{padding-left:20px}li{margin-bottom:6px}
+.chip{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;margin-top:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px 3px;text-align:left;border-bottom:1px solid var(--line)}
+td input,.f input{font:inherit;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}td input{width:64px}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:var(--mut)}
+h2{font-size:18px;margin:2px 0 10px}.sub{color:var(--mut);font-size:13px}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0f3d3e,#1f8a72);color:#fff;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#splash.off{opacity:0;pointer-events:none}#splash .lg{font-size:72px;animation:bt 1s infinite}@keyframes bt{50%{transform:scale(1.15)}}
 </style>
 </head>
 <body>
-<header><h1>Clinic Twin</h1><span><small id="conn">● Standalone</small> &nbsp; <span id="clock"></span></span></header>
+<div id="splash"><div class="lg">✚</div><h1>Clinic Twin</h1><p>Live digital twin of your clinic</p></div>
+<div id="toast"></div>
+<header><div><h1>Clinic Twin</h1><small id="conn">● Demo simulation</small></div><div id="clock"></div></header>
 <main>
 <section class="view on" id="v0">
- <div class="ctl">
-  <button class="b p" id="pause">Pause</button>
-  <button class="b" id="rush">Send 5 patients to Medical Specialist</button>
-  <button class="b" id="reset">Reset day</button>
-  <button class="b" id="mode">Use live camera</button>
- </div>
- <video id="cam" playsinline muted style="display:none;width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px"></video>
- <div id="rooms"></div>
- <p class="sub" id="sum"></p>
+ <div id="kpi"></div>
+ <video id="cam" playsinline muted style="display:none;width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin-bottom:12px"></video>
+ <div class="card" style="padding:6px"><svg id="map" viewBox="0 0 360 400"></svg></div>
+ <p class="sub" id="note"></p>
+ <div class="ctl"><button class="b p" id="pause">Pause</button><button class="b" id="rush">Rush: +5 Medical</button><button class="b" id="reset">Reset day</button><button class="b" id="mode">Use live camera</button></div>
+ <div class="card"><div class="sub" style="margin-bottom:6px">Manual camera count (tap to adjust)</div><div id="steps"></div></div>
 </section>
 <section class="view" id="v1">
- <h2>Doctor screen</h2>
- <select id="doc"></select>
- <div class="card" style="margin-top:10px">
-  <div class="sub">Patients waiting</div><div class="big" id="dn">0</div>
-  <div class="sub" style="margin-top:8px">Estimated wait</div><div style="font-size:26px;font-weight:700" id="dw">0 min</div>
-  <div class="alert green" id="da"></div>
-  <p id="dnext" class="sub"></p>
- </div>
- <div class="card"><div class="sub">Queue over the last 12 updates</div><svg id="spark" viewBox="0 0 240 60" width="100%" height="70"></svg></div>
+ <h2>Doctor screen</h2><div class="pills" id="pills"></div>
+ <div class="card" style="text-align:center"><svg id="ring" viewBox="0 0 120 120" style="width:170px;margin:auto"></svg>
+  <div class="sub">Patients waiting</div><div style="font-size:48px;font-weight:700;line-height:1" id="dn">0</div>
+  <div class="alert green" id="da"></div><div id="chips" style="text-align:left"></div></div>
+ <div class="card"><div class="sub">Queue, last updates</div><svg id="spark" viewBox="0 0 240 60" style="height:70px"></svg></div>
 </section>
 <section class="view" id="v2">
- <h2>Optimization model</h2>
- <p class="sub">Your workbook’s LP: add as many extra patients per specialty as unmet demand and spare doctor time allow, at Rs. 1,500 each.</p>
- <div class="card"><div class="row"><label>Minutes per doctor<input id="mins" type="number" value="300"></label><label>Min per consult<input id="cons" type="number" value="10"></label><label>Rs. per consult<input id="rev" type="number" value="1500"></label></div></div>
- <div class="card wrap"><table><thead><tr><th>Specialty</th><th>Unmet</th><th>Workload min</th><th>Extra</th></tr></thead><tbody id="lp"></tbody></table></div>
- <div class="card"><button class="b p" id="usewalk">Use camera walk-aways as unmet demand</button> <button class="b" id="csv" style="margin-top:8px">Download log (CSV)</button></div>
- <div class="card"><div class="sub">Result</div><div style="font-size:22px;font-weight:700" id="lpres"></div></div>
+ <h2>Analytics</h2>
+ <div class="card"><div class="sub">Queue length over time</div><svg id="trend" viewBox="0 0 340 150"></svg><div class="leg" id="leg"></div></div>
+ <div class="card"><div class="sub">Wait per specialty (minutes). Lines mark 15 and 30.</div><svg id="bars" viewBox="0 0 340 150"></svg></div>
 </section>
 <section class="view" id="v3">
+ <h2>Optimization model</h2>
+ <p class="sub">Your workbook’s LP: extra patients per specialty are limited by unmet demand and spare doctor time.</p>
+ <div class="card f"><label>Minutes / doctor<input id="mins" type="number" value="300"></label><label>Min / consult<input id="cons" type="number" value="10"></label><label>Rs. / consult<input id="rev" type="number" value="1500"></label></div>
+ <div class="card" style="overflow-x:auto"><table><thead><tr><th>Specialty</th><th>Unmet</th><th>Workload</th><th>Extra</th></tr></thead><tbody id="lp"></tbody></table></div>
+ <div class="card" style="display:flex;align-items:center;gap:14px"><svg id="util" viewBox="0 0 100 100" style="width:110px;flex:none"></svg><div><div class="sub">Result (utilization after extras)</div><div style="font-size:20px;line-height:1.5" id="lpres"></div></div></div>
+ <div class="ctl"><button class="b p" id="usewalk">Use camera walk-aways as unmet demand</button><button class="b" id="csv">Download log (CSV)</button></div>
+</section>
+<section class="view" id="v4">
  <h2>How it works</h2>
- <ol>
-  <li><b>Camera</b> counts people per zone. Here a simulation stands in, and the + and − buttons mimic it.</li>
-  <li><b>Model</b>: wait = people waiting × consult time ÷ doctors. Under 15 min is green, up to 30 amber, over 30 red.</li>
-  <li><b>Twin</b>: each room changes colour like a pump level going red.</li>
-  <li><b>Doctor screen</b>: the same numbers, filtered to one doctor.</li>
-  <li><b>Daily LP</b>: walk-aways logged by the camera replace the guessed unmet demand.</li>
- </ol>
- <p class="sub">Install it: in Chrome use Menu → Add to Home screen. On iPhone use Share → Add to Home Screen.</p>
+ <div class="card"><p><b>1. Camera</b> counts people in 5 zones, one per doctor queue. Demo mode simulates a 5–9 PM day.</p><p><b>2. Model</b>: wait = people × consult time ÷ doctors. Under 15 min is green, up to 30 amber, above that red.</p><p><b>3. Twin</b>: the floor plan colours each room like a pump level turning red, and the phone vibrates on overload.</p><p><b>4. Doctor screen</b> shows one queue in detail.</p><p><b>5. Daily LP</b> uses walk-aways as measured unmet demand to plan extra capacity and revenue.</p></div>
 </section>
 </main>
 <nav>
- <button class="on" data-v="0"><b>🏥</b>Twin</button>
- <button data-v="1"><b>🩺</b>Doctor</button>
- <button data-v="2"><b>📈</b>Optimizer</button>
- <button data-v="3"><b>ℹ️</b>How</button>
+ <button class="on" data-v="0"><b>🏥</b>Twin</button><button data-v="1"><b>🩺</b>Doctor</button><button data-v="2"><b>📊</b>Charts</button><button data-v="3"><b>📈</b>Optimizer</button><button data-v="4"><b>ℹ️</b>Info</button>
 </nav>
 <script>
-const S=[{n:"ENT",u:2,w:200},{n:"GP",u:2,w:240},{n:"Gynecology",u:1,w:180},{n:"Pediatrics",u:1,w:190},{n:"Medical Specialist",u:3,w:250}];
-const R=S.map(s=>({n:s.n,q:1,h:[1],cap:1}));
-let t=0,paused=false,walk=0,CONS=10,note="",online=false,wr=[0,0,0,0,0],lastRed={};
+const S=[{n:"ENT",a:"ENT",u:2,w:200},{n:"GP",a:"GP",u:2,w:240},{n:"Gynecology",a:"GYN",u:1,w:180},{n:"Pediatrics",a:"PED",u:1,w:190},{n:"Medical Specialist",a:"MED",u:3,w:250}];
+const COL=["#2e9e6b","#3b82c4","#c45ba0","#d9902b","#7a5fd1"];
+const R=S.map(s=>({n:s.n,a:s.a,q:1,h:[1],wk:0,cap:1}));
+let t=0,paused=false,walk=0,CONS=10,note="",sel=0;const lastRed={};
 const $=i=>document.getElementById(i);
 const st=w=>w<15?"green":w<=30?"amber":"red";
 const lab={green:"Normal",amber:"Busy",red:"Overloaded"};
-function clock(){const m=17*60+t*5;return String(Math.floor(m/60)-12).padStart(2,"0").replace(/^0/,"")+":"+String(m%60).padStart(2,"0")+" PM"}
+const wt=r=>r.q*CONS/r.cap;
+function clock(){const m=17*60+t*5,h=Math.floor(m/60)-12;return h+":"+String(m%60).padStart(2,"0")+" PM"}
+function toast(m){const e=$("toast");e.textContent="⚠ "+m;e.classList.add("show");clearTimeout(toast.k);toast.k=setTimeout(()=>e.classList.remove("show"),4500)}
+function drawMap(){
+ let m='<rect x="2" y="2" width="356" height="396" rx="18" class="bld"/><rect x="8" y="110" width="344" height="236" rx="10" class="hall"/><rect x="8" y="354" width="344" height="36" rx="10" class="rec"/><text x="180" y="377" class="nm">RECEPTION · ENTRANCE</text>';
+ R.forEach((r,i)=>{
+  const x=8+i*70,y=14,w=wt(r),s=st(w),n=Math.min(r.q,10),cx=x+32;let d="";
+  for(let k=0;k<n;k++){const yy=128+k*20;d+=`<circle cx="${cx}" cy="${yy}" r="4.5" class="hd"/><path d="M${cx-7} ${yy+13}a7 7 0 0 1 14 0z" class="bd"/>`}
+  m+=`<g class="${s}"><rect x="${x}" y="${y}" width="64" height="92" rx="10" class="rf"/>
+  <circle cx="${cx}" cy="${y+30}" r="9" class="dc"/><path d="M${x+16} ${y+60}a16 16 0 0 1 32 0z" class="dc"/>
+  <text x="${cx}" y="${y+76}" class="nm">${r.a}</text><text x="${cx}" y="${y+13}" class="mn">${Math.round(w)} min</text>
+  <rect x="${x+8}" y="${y+82}" width="48" height="5" rx="2.5" class="tk"/><rect x="${x+8}" y="${y+82}" width="${Math.max(2,Math.min(48,w/45*48))}" height="5" rx="2.5" class="lv"/>
+  <circle cx="${x+56}" cy="${y+8}" r="3.5" class="led"/>
+  <line x1="${cx}" y1="108" x2="${cx}" y2="${128+Math.max(n-1,0)*20}" class="dl"/>${d}</g>`+(r.q>10?`<text x="${cx}" y="340" class="mn">+${r.q-10}</text>`:"");
+ });
+ $("map").innerHTML=m;
+}
+function ring(w,r,sw){const C=2*Math.PI*r;return `<circle cx="${r+sw}" cy="${r+sw}" r="${r}" class="rt" style="stroke-width:${sw}"/><circle cx="${r+sw}" cy="${r+sw}" r="${r}" class="rv ${st(w)}" style="stroke-width:${sw}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,w/45))}" transform="rotate(-90 ${r+sw} ${r+sw})"/>`}
+function doc(){
+ const r=R[sel],w=wt(r),s=st(w);
+ $("pills").innerHTML=R.map((x,i)=>`<button class="pill ${i===sel?"on":""}" data-i="${i}">${x.a}</button>`).join("");
+ $("ring").innerHTML=ring(w,48,12)+`<text x="60" y="64" class="rn">${Math.round(w)}</text><text x="60" y="80" class="mn">min wait</text>`;
+ $("dn").textContent=r.q;$("da").className="alert "+s;
+ $("da").textContent=s==="green"?"Queue is normal":s==="amber"?"Queue building. Keep consults short.":"Queue high. Call another doctor.";
+ $("chips").innerHTML=r.q?Array.from({length:Math.min(r.q,8)},(_,k)=>`<span class="chip">${k?"":"Next · "}#${10+(t*7+k*13)%90}</span>`).join(""):'<span class="sub">No one waiting.</span>';
+ const h=r.h.slice(-12),mx=Math.max(5,...h);
+ $("spark").innerHTML=`<polyline fill="none" stroke="${COL[sel]}" stroke-width="2.5" stroke-linejoin="round" points="${h.map((v,i)=>i*(240/11)+","+(55-v/mx*50)).join(" ")}"/>`;
+}
+function charts(){
+ const W=340,H=150,mx=Math.max(6,...R.flatMap(r=>r.h));let g="";
+ for(let k=0;k<=3;k++){const y=10+k*(H-30)/3;g+=`<line x1="26" x2="${W}" y1="${y}" y2="${y}" class="gl"/><text x="22" y="${y+3}" class="ax">${Math.round(mx*(1-k/3))}</text>`}
+ R.forEach((r,i)=>{const n=r.h.length;g+=`<polyline fill="none" stroke="${COL[i]}" stroke-width="2.2" stroke-linejoin="round" points="${r.h.map((v,j)=>(26+j*(W-32)/Math.max(n-1,1))+","+(10+(H-30)*(1-v/mx))).join(" ")}"/>`});
+ $("trend").innerHTML=g;
+ $("leg").innerHTML=R.map((r,i)=>`<span><i style="background:${COL[i]}"></i>${r.a}</span>`).join("");
+ $("bars").innerHTML=`<line x1="134" x2="134" y1="0" y2="150" class="dl"/><line x1="224" x2="224" y1="0" y2="150" class="dl"/>`+R.map((r,i)=>{const w=wt(r),y=8+i*28;
+  return `<text x="0" y="${y+13}" class="nm" style="text-anchor:start">${r.a}</text><rect x="44" y="${y}" width="270" height="18" rx="9" class="tk" fill-opacity=".6"/><rect x="44" y="${y}" width="${Math.max(6,Math.min(270,w/45*270))}" height="18" rx="9" class="lv ${st(w)}"/><text x="${Math.max(60,Math.min(300,w/45*270+30))}" y="${y+13}" class="mn" style="fill:#fff">${Math.round(w)}</text>`}).join("");
+}
 function draw(){
  $("clock").textContent=clock();
- R.forEach((r,i)=>{const red=st(r.q*CONS/r.cap)==="red";if(red&&!lastRed[i]&&navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}lastRed[i]=red});
- $("rooms").innerHTML=R.map((r,i)=>{const w=r.q*CONS/r.cap,s=st(w);
-  return `<div class="room ${s}"><div class="row"><h3>${r.n}</h3><span class="tag">${lab[s]}</span></div>
-  <div class="bar"><i style="width:${Math.min(100,w/45*100)}%"></i></div>
-  <div class="row"><span class="dots">${"🧍".repeat(Math.min(r.q,10))||"—"}</span><span><b>${r.q}</b> waiting · <b>${Math.round(w)}</b> min</span></div>
-  <div class="ctl" style="margin:8px 0 0"><button class="b" data-a="-" data-i="${i}">−</button><button class="b" data-a="+" data-i="${i}">+</button></div></div>`}).join("");
- $("sum").textContent="Patients who left without being seen today: "+walk+(note?" · "+note:"");
- doc();
-}
-function doc(){
- const r=R[$("doc").value||0],w=r.q*CONS/r.cap,s=st(w);
- $("dn").textContent=r.q;$("dw").textContent=Math.round(w)+" min";
- const a=$("da");a.className="alert "+s;
- a.textContent=s==="green"?"Queue is normal":s==="amber"?"Queue building. Keep consults short.":"Queue high. Call another doctor.";
- $("dnext").textContent=r.q?"Next patient: #"+(t*7%90+10)+" · "+r.q+" in line":"No one waiting.";
- const h=r.h.slice(-12),mx=Math.max(5,...h);
- $("spark").innerHTML=`<polyline fill="none" stroke="currentColor" stroke-width="2" points="${h.map((v,i)=>(i*(240/11))+","+(55-v/mx*50)).join(" ")}"/>`;
+ let tot=0,sw=0,red=0;
+ R.forEach((r,i)=>{const w=wt(r),isR=st(w)==="red";tot+=r.q;sw+=w;if(isR){red++;if(!lastRed[i]){toast(r.n+" is overloaded. Call another doctor.");if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}}}lastRed[i]=isR;$("c"+i).textContent=r.q});
+ $("kpi").innerHTML=[["Waiting",tot,""],["Avg wait",Math.round(sw/R.length)+"m",""],["Alerts",red,red?"red":"green"],["Walk-aways",walk,""]].map(k=>`<div class="kp ${k[2]}"><b>${k[1]}</b><span>${k[0]}</span></div>`).join("");
+ $("note").textContent=note;drawMap();doc();charts();
 }
 function localTick(){
- if(paused)return;
- t=(t+1)%48;
+ if(paused)return;t=(t+1)%48;
  R.forEach(r=>{
   if(Math.random()<(t>24?.55:.4))r.q++;
   if(r.q>0&&Math.random()<.45)r.q--;
-  if(r.q>=7){r.q--;walk++;r.w=(r.w||0)+1}
-  r.h.push(r.q);if(r.h.length>12)r.h.shift();
- });
- draw();
+  if(r.q>=7){r.q--;walk++;r.wk++}
+  r.h.push(r.q);if(r.h.length>30)r.h.shift();
+ });draw();
 }
-$("rooms").onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=R[b.dataset.i];
- const d=b.dataset.a==="+"?1:-1;if(online)api("/api/adjust",{i:+b.dataset.i,d}).then(apply).catch(()=>{});else{r.q=Math.max(0,r.q+d);draw()}};
-$("pause").onclick=e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause";if(online)api("/api/pause",{paused}).catch(()=>{})};
-$("rush").onclick=()=>{if(online)api("/api/adjust",{i:4,d:5}).then(apply).catch(()=>{});else{R[4].q+=5;draw()}};
-$("reset").onclick=()=>{if(online)api("/api/reset",{}).then(apply).catch(()=>{});else{t=0;walk=0;R.forEach(r=>{r.q=1;r.h=[1]});draw()}};
-$("mode").onclick=()=>{if(!online){note="Start server.py to use the camera";draw();return}api("/api/mode",{mode:$("mode").dataset.m==="camera"?"sim":"camera"}).then(apply).catch(()=>{})};
-$("doc").innerHTML=S.map((s,i)=>`<option value="${i}">Dr. ${s.n}</option>`).join("");
-$("doc").onchange=doc;
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
- document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));
- b.classList.add("on");$("v"+b.dataset.v).classList.add("on")});
-function lp(){
- const m=+$("mins").value,c=+$("cons").value,p=+$("rev").value;CONS=c||10;
- let tot=0;
- $("lp").innerHTML=S.map((s,i)=>{const sp=Math.max(0,Math.floor((m-s.w)/c)),x=Math.min(s.u,sp);tot+=x;
-  return `<tr><td>${s.n}</td><td><input type="number" data-k="u" data-i="${i}" value="${s.u}"></td><td><input type="number" data-k="w" data-i="${i}" value="${s.w}"></td><td><b>+${x}</b></td></tr>`}).join("");
- $("lpres").textContent="+"+tot+" patients/day · Rs. "+(tot*p).toLocaleString("en-IN");
-}
-$("lp").onchange=e=>{const i=e.target.dataset.i;S[i][e.target.dataset.k]=+e.target.value;lp()};
-["mins","cons","rev"].forEach(i=>$(i).onchange=()=>{lp();draw()});
 let cam={on:false,model:null,stream:null,busy:false};
 const LOG=["time,source,"+S.map(s=>s.n).join(",")];
 function load(src){return new Promise((ok,no)=>{const e=document.createElement("script");e.src=src;e.onload=ok;e.onerror=()=>no(new Error("needs internet once to download the detector"));document.head.appendChild(e)})}
@@ -174,20 +175,39 @@ async function camStart(){
  }catch(e){note="Camera unavailable: "+(e.message||e);camStop()}
  draw();
 }
-function camStop(){cam.on=false;if(cam.stream)cam.stream.getTracks().forEach(t=>t.stop());cam.stream=null;$("cam").style.display="none";$("conn").textContent="● Standalone";$("mode").textContent="Use live camera"}
+function camStop(){cam.on=false;if(cam.stream)cam.stream.getTracks().forEach(x=>x.stop());cam.stream=null;$("cam").style.display="none";$("conn").textContent="● Demo simulation";$("mode").textContent="Use live camera"}
 async function camTick(){
  if(cam.busy)return;cam.busy=true;
  try{const v=$("cam"),p=await cam.model.detect(v),c=[0,0,0,0,0];
   p.filter(x=>x.class==="person"&&x.score>.5).forEach(x=>{c[Math.min(4,Math.floor((x.bbox[0]+x.bbox[2]/2)/v.videoWidth*5))]++});
-  t=(t+1)%48;R.forEach((r,i)=>{r.q=c[i];r.h.push(c[i]);if(r.h.length>12)r.h.shift()});draw()}catch(e){}
+  t=(t+1)%48;R.forEach((r,i)=>{r.q=c[i];r.h.push(c[i]);if(r.h.length>30)r.h.shift()});draw()}catch(e){}
  cam.busy=false;
 }
-$("mode").onclick=()=>{cam.on?(camStop(),note="",draw()):camStart()};
 function sync(){if(paused)return;if(cam.on)camTick();else localTick();LOG.push([new Date().toLocaleTimeString(),cam.on?"camera":"demo",...R.map(r=>r.q)].join(","));if(LOG.length>5000)LOG.splice(1,1000)}
+function lp(){
+ const m=+$("mins").value||300,c=+$("cons").value||10,p=+$("rev").value||0;CONS=c;let tot=0,ut=0;
+ $("lp").innerHTML=S.map((s,i)=>{const sp=Math.max(0,Math.floor((m-s.w)/c)),x=Math.min(s.u,sp);tot+=x;ut+=(s.w+x*c)/m;
+  return `<tr><td>${s.n}</td><td><input type="number" data-k="u" data-i="${i}" value="${s.u}"></td><td><input type="number" data-k="w" data-i="${i}" value="${s.w}"></td><td><b>+${x}</b></td></tr>`}).join("");
+ ut=ut/S.length*100;
+ $("lpres").innerHTML=`<b>+${tot}</b> patients/day<br><b>Rs. ${(tot*p).toLocaleString("en-IN")}</b> extra`;
+ const C=2*Math.PI*38;$("util").innerHTML=`<circle cx="50" cy="50" r="38" class="rt" style="stroke-width:10"/><circle cx="50" cy="50" r="38" class="rv green" style="stroke-width:10" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,ut/100))}" transform="rotate(-90 50 50)"/><text x="50" y="56" class="rn" style="font-size:19px">${Math.round(ut)}%</text>`;
+}
+$("steps").innerHTML=R.map((r,i)=>`<div class="st"><span>${r.a}</span><button data-i="${i}" data-d="-1">−</button><b id="c${i}">1</b><button data-i="${i}" data-d="1">+</button></div>`).join("");
+$("steps").onclick=e=>{const b=e.target.closest("button");if(!b)return;const r=R[b.dataset.i];r.q=Math.max(0,r.q+ +b.dataset.d);draw()};
+$("pills").onclick=e=>{const b=e.target.closest("button");if(b){sel=+b.dataset.i;doc()}};
+$("pause").onclick=e=>{paused=!paused;e.target.textContent=paused?"Resume":"Pause"};
+$("rush").onclick=()=>{R[4].q+=5;draw()};
+$("reset").onclick=()=>{t=0;walk=0;R.forEach(r=>{r.q=1;r.h=[1];r.wk=0});draw()};
+$("mode").onclick=()=>{cam.on?(camStop(),note="",draw()):camStart()};
+$("usewalk").onclick=()=>{R.forEach((r,i)=>S[i].u=r.wk||0);lp()};
 $("csv").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([LOG.join("\n")],{type:"text/csv"}));a.download="clinic_log.csv";a.click()};
-$("usewalk").onclick=()=>{R.forEach((r,i)=>S[i].u=r.w||0);lp()};
+$("lp").onchange=e=>{const i=e.target.dataset.i;if(i!==undefined){S[i][e.target.dataset.k]=+e.target.value;lp()}};
+["mins","cons","rev"].forEach(i=>$(i).onchange=()=>{lp();draw()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button,.view").forEach(x=>x.classList.remove("on"));
+ b.classList.add("on");$("v"+b.dataset.v).classList.add("on");document.querySelector("main").scrollTop=0});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-lp();draw();setInterval(sync,2500);
+lp();draw();setInterval(sync,2500);setTimeout(()=>$("splash").classList.add("off"),1400);
 </script>
 </body>
 </html>
